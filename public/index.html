@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>HOMELAB // CONTROL DECK</title>
+    <script>
+      try {
+        var t = localStorage.getItem('control-deck-theme') || localStorage.getItem('ach5-theme');
+        if (['phosphor', 'amber', 'synthwave', 'retro-os'].indexOf(t) !== -1) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="desktop-icons" aria-hidden="true">
+      <div class="desk-icon"><span>▚</span>Homelab</div>
+      <div class="desk-icon"><span>▤</span>Deck</div>
+    </div>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-mark" aria-hidden="true">▚</div>
+          <div>
+            <div class="eyebrow">HOMELAB &nbsp;//&nbsp; NODE <span id="brand-host">—</span></div>
+            <h1 id="main-title">SYSTEM <span class="accent">STATUS</span></h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-pill">
+            <span class="led" id="sync-led"></span>
+            <span id="sync-state">BOOTING…</span>
+          </div>
+          <div class="clock-box">
+            <span id="clock">--:--:--</span>
+            <small>LOCAL</small>
+          </div>
+          <div class="theme-switcher" role="group" aria-label="Theme">
+            <span class="theme-label">THEME</span>
+            <button class="theme-btn" type="button" data-theme-choice="phosphor" aria-pressed="false">
+              <i class="swatch swatch-phosphor"></i>Phosphor
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="amber" aria-pressed="false">
+              <i class="swatch swatch-amber"></i>Amber
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="synthwave" aria-pressed="false">
+              <i class="swatch swatch-synthwave"></i>Synthwave
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="retro-os" aria-pressed="false">
+              <i class="swatch swatch-retro"></i>Retro OS
+            </button>
+          </div>
+          <button class="btn" id="refresh-btn" type="button" title="Refresh now (R)">[R] REFRESH</button>
+          <button class="btn on" id="auto-btn" type="button" title="Toggle auto-refresh">AUTO 10s</button>
+        </div>
+      </header>
+
+      <div class="hud-strip" id="hud-strip">
+        <span>◈ SYSTEM ONLINE</span>
+      </div>
+
+      <section class="kpi-grid" id="kpi-grid" aria-label="System summary"></section>
+
+      <div class="layout">
+        <main class="main-col">
+          <section class="panel services-panel" id="services-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="glyph">▚</span> SERVICE MATRIX
+                <span class="head-count" id="services-count">00</span>
+              </div>
+              <div class="filter-row" id="service-filters"></div>
+            </div>
+            <div class="services-list" id="services-list">
+              <div class="empty-state">ESTABLISHING UPLINK…</div>
+            </div>
+            <div class="services-more" id="services-more"></div>
+          </section>
+
+          <section class="panel drawer-panel" id="mcp-panel">
+            <details class="drawer" id="mcp-drawer">
+              <summary>
+                <span class="drawer-title"><span class="glyph">◈</span> MCP AUTH MATRIX</span>
+                <span class="drawer-meta" id="mcp-summary">—</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="tool-versions" id="tool-versions"></div>
+                <div class="mcp-columns" id="mcp-columns">
+                  <div class="mcp-col" id="mcp-claude"></div>
+                  <div class="mcp-col" id="mcp-omp"></div>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <section class="panel drawer-panel" id="listeners-panel">
+            <details class="drawer" id="listeners-drawer">
+              <summary>
+                <span class="drawer-title"><span class="glyph">⌁</span> TCP LISTENERS</span>
+                <span class="drawer-meta" id="listeners-count">—</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="listeners-wrap" id="listeners-wrap"></div>
+              </div>
+            </details>
+          </section>
+        </main>
+
+        <aside class="rail">
+          <section class="panel" id="usage-panel">
+            <div class="panel-head">
+              <div class="panel-title"><span class="glyph">▤</span> SUBSCRIPTION BURN</div>
+              <span class="panel-note" id="usage-note">LIVE LIMITS</span>
+            </div>
+            <div id="usage-body"></div>
+          </section>
+
+          <section class="panel" id="tailscale-panel">
+            <div class="panel-head">
+              <div class="panel-title"><span class="glyph">◎</span> TAILSCALE NETS</div>
+              <span class="panel-note">MAGIC DNS</span>
+            </div>
+            <div id="tailscale-body"></div>
+          </section>
+
+          <section class="panel" id="agents-panel">
+            <div class="panel-head">
+              <div class="panel-title"><span class="glyph">◉</span> AGENTS</div>
+              <span class="panel-note" id="agents-note">PASEO</span>
+            </div>
+            <div id="agents-body"></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <span>HOMELAB CONTROL DECK</span>
+        <span id="footer-msg">AWAITING TELEMETRY</span>
+        <span>READ-ONLY SENSOR · NO SECRETS LEAVE THIS HOST</span>
+      </footer>
+    </div>
+
+    <div class="retro-taskbar" aria-hidden="true">
+      <span class="rt-start"><i class="rt-flag"></i>Start</span>
+      <span class="rt-task">▚ Control Deck</span>
+      <span class="rt-tray"><span id="taskbar-clock">--:--</span></span>
+    </div>
+  </body>
+</html>
