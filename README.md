@@ -58,6 +58,47 @@ curl -fsS http://127.0.0.1:8788/api/health
 curl -fsS http://127.0.0.1:8788/api/status | jq '{services: (.services|length), magic: .tailscale.magicHost}'
 ```
 
+## Run as a Docker container
+
+The image is based on Arch Linux so the host's CLI tools and user configs work
+unchanged inside the container. The compose file uses host networking and
+mounts the host home, runtime dir, Tailscale socket and Docker socket so the
+dashboard keeps collecting the same data as the native service.
+
+```bash
+docker compose up -d --build
+docker compose ps
+curl -fsS http://127.0.0.1:8788/api/health
+```
+
+Defaults match a typical single-user homelab (`uid/gid 1000`, home
+`/home/achintya`, runtime `/run/user/1000`). Override these in a local `.env`
+when needed:
+
+```bash
+cat > .env <<EOF
+HOST_HOME=$HOME
+DECK_UID=$(id -u)
+DECK_GID=$(id -g)
+DOCKER_GID=$(getent group docker | cut -d: -f3)
+HOST_RUNTIME_DIR=/run/user/$(id -u)
+MAGIC_FALLBACK=homelab.your-tailnet.ts.net
+EOF
+docker compose up -d --build
+```
+
+The container runs as your user (not root) but can read your home directory
+and talk to the Docker/Tailscale sockets. Treat the container as trusted local
+code; do not publish it to the public internet. The `systemd` package in the
+image only provides the `systemctl` client for `systemctl --user` D-Bus calls.
+
+Stop a native systemd instance before starting the container if it is already
+bound to port `8788`:
+
+```bash
+systemctl --user disable --now homelab-dashboard.service
+```
+
 ## Run as a systemd user service
 
 A unit template lives at [`deploy/homelab-control-deck.service`](deploy/homelab-control-deck.service).
@@ -81,7 +122,7 @@ path (for example `%h/.local/bin/node`).
 |---|---|---|
 | `PORT` | `8788` | HTTP listen port |
 | `HOST` | `0.0.0.0` | Bind address. Use `127.0.0.1` or a tailnet IP to avoid LAN exposure |
-| `HOME` | current user's home | Root for reading `~/.claude*`, `~/.omp*`, `~/.paseo*` |
+| `HOME` | current user's home | Root for reading `~/.claude*`, `~/.omp*`, `~/.paseo*`; in Docker, set via `HOST_HOME` |
 | `MAGIC_FALLBACK` / `MAGIC_HOST` | hostname | Host used for service links when Tailscale MagicDNS is unavailable |
 | `TAILSCALE_SECONDARY_SOCKET` | `$XDG_RUNTIME_DIR/tailscaled-aftershoot.sock` | Optional second tailscaled socket; ignored unless the socket exists |
 | `XDG_RUNTIME_DIR` | `/run/user/<uid>` | Used for the secondary tailnet socket and MCP env lookup |
@@ -164,6 +205,10 @@ Useful metadata fields:
   `TAILSCALE_SECONDARY_SOCKET` if you run a userspace tailscaled instance.
 - The dashboard runs as your user and reads configs from your home directory.
   Review `server.mjs` before exposing it beyond your own tailnet or localhost.
+- In Docker, `network_mode: host` makes probes and `ss` see the host's
+  loopback/network; `pid: host` exposes process names for listeners. If your
+  host does not run Docker/Tailscale, the corresponding cards degrade
+  gracefully.
 
 ## License
 

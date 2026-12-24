@@ -47,6 +47,13 @@ const BASE_ENV = {
 };
 
 const DOCKER_META = {
+  'homelab-control-deck': {
+    label: 'Control Deck',
+    desc: 'This dashboard · containerized homelab status deck',
+    category: 'INFRA',
+    webPorts: [8788],
+    path: '/',
+  },
   holyarrs: {
     label: 'Holyarrs',
     desc: 'Movie & TV request hub behind Caddy',

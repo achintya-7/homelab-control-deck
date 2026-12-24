@@ -1,0 +1,24 @@
+services:
+  control-deck:
+    build: .
+    image: homelab-control-deck:latest
+    container_name: homelab-control-deck
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    user: "${DECK_UID:-1000}:${DECK_GID:-1000}"
+    group_add:
+      - "${DOCKER_GID:-969}"
+    environment:
+      HOME: "${HOST_HOME:-/home/achintya}"
+      PORT: "${PORT:-8788}"
+      HOST: "${BIND_HOST:-0.0.0.0}"
+      MAGIC_FALLBACK: "${MAGIC_FALLBACK:-}"
+      XDG_RUNTIME_DIR: "${HOST_RUNTIME_DIR:-/run/user/1000}"
+      DBUS_SESSION_BUS_ADDRESS: "unix:path=${HOST_RUNTIME_DIR:-/run/user/1000}/bus"
+      TAILSCALE_SECONDARY_SOCKET: "${TAILSCALE_SECONDARY_SOCKET:-/run/user/1000/tailscaled-aftershoot.sock}"
+    volumes:
+      - "${HOST_HOME:-/home/achintya}:${HOST_HOME:-/home/achintya}"
+      - "${HOST_RUNTIME_DIR:-/run/user/1000}:${HOST_RUNTIME_DIR:-/run/user/1000}"
+      - /run/tailscale:/run/tailscale:ro
+      - /var/run/docker.sock:/var/run/docker.sock
