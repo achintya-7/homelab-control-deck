@@ -4,5 +4,4 @@
 *.log
 node_modules
 README.md
-deploy
 docker-compose.yml
