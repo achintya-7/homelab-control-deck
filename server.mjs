@@ -18,7 +18,7 @@ const execFileAsync = promisify(execFile);
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(APP_DIR, 'public');
 const HOME = process.env.HOME || os.homedir();
-const PORT = Number(process.env.PORT || 8788);
+const PORT = Number(process.env.PORT || 2205);
 const BIND_HOST = process.env.HOST || '0.0.0.0';
 const MAGIC_FALLBACK = process.env.MAGIC_HOST_FALLBACK || process.env.MAGIC_HOST || os.hostname();
 const RUNTIME_DIR =
@@ -51,7 +51,7 @@ const DOCKER_META = {
     label: 'Control Deck',
     desc: 'This dashboard · containerized homelab status deck',
     category: 'INFRA',
-    webPorts: [8788],
+    webPorts: [2205],
     path: '/',
   },
   holyarrs: {

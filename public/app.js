@@ -243,7 +243,7 @@
     const load = Array.isArray(host.load) ? host.load[0]?.toFixed(2) : '—';
     const memPct = Number(host.mem?.pct || 0).toFixed(0);
     const disk = host.disk ? `${fmtBytes(host.disk.used)} / ${fmtBytes(host.disk.total)}` : '—';
-    const deck = data.meta?.dashboardListen || '0.0.0.0:8788';
+    const deck = data.meta?.dashboardListen || '0.0.0.0:2205';
     const strip = $('#hud-strip');
     if (strip) {
       strip.innerHTML = `

@@ -12,10 +12,10 @@ Requirements: Linux host with Docker + Compose, user in the `docker` group.
 git clone https://github.com/achintya-7/homelab-control-deck.git
 cd homelab-control-deck
 docker compose up -d --build
-curl -fsS http://127.0.0.1:8788/api/health
+curl -fsS http://127.0.0.1:2205/api/health
 ```
 
-Open http://127.0.0.1:8788 or `http://<host>:8788`.
+Open http://127.0.0.1:2205 or `http://<host>:2205`.
 
 For another user/host, create `.env` before running Compose:
 
@@ -44,9 +44,9 @@ Install https://github.com/achintya-7/homelab-control-deck as a Docker container
 1. Clone the repo and cd into it.
 2. Write .env with HOST_HOME=$HOME, DECK_UID=$(id -u), DECK_GID=$(id -g),
    DOCKER_GID=$(getent group docker | cut -d: -f3), HOST_RUNTIME_DIR=/run/user/$(id -u).
-3. Run docker compose up -d --build. Stop any existing service bound to port 8788 first.
-4. Verify /api/health and /api/status on 127.0.0.1:8788; check services, docker,
+3. Run docker compose up -d --build. Stop any existing service bound to port 2205 first.
+4. Verify /api/health and /api/status on 127.0.0.1:2205; check services, docker,
    systemd, tailscale and listeners fields.
-5. Report the dashboard URL (http://<hostname>:8788) and any degraded cards.
-Do not edit server.mjs or expose port 8788 publicly.
+5. Report the dashboard URL (http://<hostname>:2205) and any degraded cards.
+Do not edit server.mjs or expose port 2205 publicly.
 ```

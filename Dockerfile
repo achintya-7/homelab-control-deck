@@ -15,9 +15,9 @@ COPY server.mjs ./
 COPY public ./public
 
 ENV NODE_ENV=production \
-    PORT=8788 \
+    PORT=2205 \
     HOST=0.0.0.0
 
-EXPOSE 8788
+EXPOSE 2205
 
 CMD ["node", "server.mjs"]

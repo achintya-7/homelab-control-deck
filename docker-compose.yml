@@ -11,7 +11,7 @@ services:
       - "${DOCKER_GID:-969}"
     environment:
       HOME: "${HOST_HOME:-/home/achintya}"
-      PORT: "${PORT:-8788}"
+      PORT: "${PORT:-2205}"
       HOST: "${BIND_HOST:-0.0.0.0}"
       MAGIC_FALLBACK: "${MAGIC_FALLBACK:-}"
       XDG_RUNTIME_DIR: "${HOST_RUNTIME_DIR:-/run/user/1000}"
